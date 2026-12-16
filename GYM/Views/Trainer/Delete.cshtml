@@ -1,0 +1,26 @@
+@model DeleteTrainerViewModel
+@{
+    ViewData["Title"] = "Delete Trainer";
+}
+
+<div class="card p-4 mx-auto" style="max-width: 500px;">
+    <h3>Delete this trainer?</h3>
+    <p class="text-muted">This action cannot be undone.</p>
+
+    <div class="border p-3 rounded mb-3">
+        <strong>@Model.Name</strong>
+        <div class="text-muted">@Model.Specialty - @Model.Email</div>
+    </div>
+
+    @if (Model.HasSessions)
+    {
+        <div class="alert alert-info">
+            Trainers who have sessions on record can't be deleted.
+        </div>
+    }
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Keep trainer</a>
+    </form>
+</div>

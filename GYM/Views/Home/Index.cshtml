@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="p-4 bg-white rounded border">
+    <h2>Gym Management System</h2>
+    <p class="text-muted">Manage gym plans, members, and trainers.</p>
+    <a class="btn btn-primary me-2" asp-controller="Plan" asp-action="Index">Plans</a>
+    <a class="btn btn-primary me-2" asp-controller="Member" asp-action="Index">Members</a>
+    <a class="btn btn-primary" asp-controller="Trainer" asp-action="Index">Trainers</a>
+</div>
